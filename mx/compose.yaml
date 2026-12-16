@@ -1,0 +1,19 @@
+services:
+  pos:
+    image: motorace-odoo:19
+    container_name: motorace-pos-mx
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8079:8069"
+    environment:
+      PGSSLROOTCERT: /pilot/ca.crt
+    volumes:
+      - data:/var/lib/odoo
+      - ../.pilot/odoo.conf:/pilot/odoo.conf:ro
+      - ../.pilot/supabase-ca.crt:/pilot/ca.crt:ro
+      - ./addons:/mx/addons:ro
+    command: ["-c", "/pilot/odoo.conf"]
+volumes:
+  data:
+    external: true
+    name: motorace-mx-data
